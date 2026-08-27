@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Proveedores VIP | Proveedores para Reventa</title>
+
+  <meta
+    name="description"
+    content="Encuentra proveedores para comenzar o mejorar tu negocio de reventa. Electrónica, perfumes, LEGO, ropa, zapatillas, relojes, camisetas de fútbol y más."
+  >
+
+  <style>
+
+    /* =========================================================
+       RESET Y VARIABLES
+    ========================================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+
+      --bg: #07070a;
+      --bg-soft: #101015;
+
+      --card: rgba(255, 255, 255, 0.055);
+      --card-hover: rgba(255, 255, 255, 0.09);
+
+      /* COLORES PRINCIPALES - MORADO PREMIUM */
+
+      --purple: #8b5cf6;
+      --purple-light: #a855f7;
+      --violet: #9d6cff;
+      --violet-light: #c084fc;
+
+      --white: #ffffff;
+      --text: #eeeeee;
+      --muted: #9f9ba8;
+
+      --border: rgba(255, 255, 255, 0.1);
+
+      --gradient:
+        linear-gradient(
+          135deg,
+          #8b5cf6,
+          #a855f7,
+          #9d6cff
+        );
+
+      --radius: 22px;
+
+      --shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at top center,
+          rgba(139, 92, 246, 0.15),
+          transparent 35%
+        ),
+        var(--bg);
+
+      color: var(--text);
+
+      overflow-x: hidden;
+
+    }
+
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+
+    section {
+      padding: 85px 18px;
+      position: relative;
+    }
+
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+
+
+    /* =========================================================
+       EFECTOS DE FONDO
+    ========================================================= */
+
+    .glow {
+
+      position: absolute;
+
+      width: 300px;
+      height: 300px;
+
+      border-radius: 50%;
+
+      filter: blur(120px);
+
+      opacity: 0.18;
+
+      pointer-events: none;
+
+    }
+
+
+    .glow-1 {
+
+      background: #8b5cf6;
+
+      top: 5%;
+      left: -150px;
+
+    }
+
+
+    .glow-2 {
+
+      background: #a855f7;
+
+      right: -150px;
+      bottom: 10%;
+
+    }
+
+
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+
+    .navbar {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      z-index: 1000;
+
+      background:
+        rgba(7, 7, 10, 0.82);
+
+      backdrop-filter: blur(18px);
+
+      -webkit-backdrop-filter: blur(18px);
+
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.06);
+
+    }
+
+
+    .nav-inner {
+
+      max-width: 1200px;
+
+      margin: auto;
+
+      padding: 14px 18px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+    }
+
+
+    .logo {
+
+      font-size: 1.05rem;
+
+      font-weight: 900;
+
+      letter-spacing: -0.5px;
+
+      white-space: nowrap;
+
+    }
+
+
+    .logo span {
+
+      background: var(--gradient);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+
+    }
+
+
+    .nav-button {
+
+      padding: 11px 16px;
+
+      border-radius: 12px;
+
+      background: var(--gradient);
+
+      color: white;
+
+      font-weight: 800;
+
+      font-size: 0.82rem;
+
+      box-shadow:
+        0 8px 30px rgba(139, 92, 246, 0.3);
+
+      transition: 0.25s;
+
+    }
+
+
+    .nav-button:active {
+      transform: scale(0.95);
+    }
+
+
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      padding-top: 120px;
+
+      overflow: hidden;
+
+    }
+
+
+    .hero-content {
+
+      text-align: center;
+
+      max-width: 850px;
+
+      margin: auto;
+
+      position: relative;
+
+      z-index: 2;
+
+    }
+
+
+    .badge {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 9px 14px;
+
+      border:
+        1px solid rgba(168, 85, 247, 0.45);
+
+      background:
+        rgba(139, 92, 246, 0.12);
+
+      border-radius: 999px;
+
+      font-size: 0.78rem;
+
+      font-weight: 700;
+
+      color: #d8c1ff;
+
+      margin-bottom: 22px;
+
+    }
+
+
+    .badge-dot {
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #b990ff;
+
+      box-shadow:
+        0 0 15px #b990ff;
+
+    }
+
+
+    .hero h1 {
+
+      font-size: clamp(2.8rem, 11vw, 5.5rem);
+
+      line-height: 0.95;
+
+      letter-spacing: -3px;
+
+      font-weight: 950;
+
+      margin-bottom: 24px;
+
+    }
+
+
+    .gradient-text {
+
+      background: var(--gradient);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+
+    }
+
+
+    .hero p {
+
+      color: var(--muted);
+
+      font-size: 1rem;
+
+      line-height: 1.7;
+
+      max-width: 650px;
+
+      margin:
+        0 auto
+        30px;
+
+    }
+
+
+    .hero-buttons {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 12px;
+
+      max-width: 420px;
+
+      margin: auto;
+
+    }
+
+
+    .button-primary,
+    .button-secondary {
+
+      min-height: 54px;
+
+      border-radius: 16px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 9px;
+
+      font-weight: 850;
+
+      transition: 0.25s;
+
+    }
+
+
+    .button-primary {
+
+      background: var(--gradient);
+
+      color: white;
+
+      box-shadow:
+        0 15px 40px
+        rgba(139, 92, 246, 0.3);
+
+    }
+
+
+    .button-secondary {
+
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(255, 255, 255, 0.035);
+
+      color: white;
+
+    }
+
+
+    .button-primary:hover,
+    .button-secondary:hover {
+
+      transform: translateY(-2px);
+
+    }
+
+
+    .hero-stats {
+
+      margin-top: 55px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 8px;
+
+    }
+
+
+    .stat {
+
+      padding: 16px 7px;
+
+      border:
+        1px solid rgba(255, 255, 255, 0.07);
+
+      border-radius: 16px;
+
+      background:
+        rgba(255, 255, 255, 0.025);
+
+    }
+
+
+    .stat strong {
+
+      display: block;
+
+      font-size: 1.2rem;
+
+      color: white;
+
+      margin-bottom: 5px;
+
+    }
+
+
+    .stat span {
+
+      font-size: 0.68rem;
+
+      color: var(--muted);
+
+    }
+
+
+
+    /* =========================================================
+       TITULOS
+    ========================================================= */
+
+    .section-header {
+
+      text-align: center;
+
+      max-width: 700px;
+
+      margin:
+        0 auto
+        45px;
+
+    }
+
+
+    .section-tag {
+
+      display: inline-block;
+
+      color: #c29cff;
+
+      font-size: 0.75rem;
+
+      font-weight: 850;
+
+      letter-spacing: 1.5px;
+
+      margin-bottom: 12px;
+
+    }
+
+
+    .section-header h2 {
+
+      font-size: clamp(2rem, 8vw, 3.5rem);
+
+      letter-spacing: -1.8px;
+
+      margin-bottom: 14px;
+
+    }
+
+
+    .section-header p {
+
+      color: var(--muted);
+
+      line-height: 1.7;
+
+      font-size: 0.95rem;
+
+    }
+
+
+
+    /* =========================================================
+       PROVEEDORES
+    ========================================================= */
+
+    .providers-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr;
+
+      gap: 18px;
+
+    }
+
+
+    .provider-card {
+
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: var(--radius);
+
+      border:
+        1px solid var(--border);
+
+      background: var(--bg-soft);
+
+      transition:
+        transform 0.3s,
+        border 0.3s,
+        box-shadow 0.3s;
+
+    }
+
+
+    .provider-card:hover {
+
+      transform: translateY(-5px);
+
+      border-color:
+        rgba(168, 85, 247, 0.6);
+
+      box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.45);
+
+    }
+
+
+    .provider-image {
+
+      height: 220px;
+
+      overflow: hidden;
+
+      position: relative;
+
+    }
+
+
+    .provider-image::after {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(
+          to top,
+          var(--bg-soft),
+          transparent 65%
+        );
+
+    }
+
+
+    .provider-image img {
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: 0.5s;
+
+    }
+
+
+    .provider-card:hover img {
+
+      transform: scale(1.05);
+
+    }
+
+
+    .provider-content {
+
+      padding: 0 20px 22px;
+
+      margin-top: -25px;
+
+      position: relative;
+
+      z-index: 2;
+
+    }
+
+
+    .provider-top {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      gap: 12px;
+
+    }
+
+
+    .provider-category {
+
+      font-size: 0.72rem;
+
+      color: #c9a7ff;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1px;
+
+      margin-bottom: 8px;
+
+    }
+
+
+    .provider-card h3 {
+
+      font-size: 1.35rem;
+
+      margin-bottom: 13px;
+
+    }
+
+
+    .provider-price {
+
+      padding: 8px 11px;
+
+      background:
+        rgba(168, 85, 247, 0.16);
+
+      border:
+        1px solid rgba(192, 132, 252, 0.3);
+
+      border-radius: 10px;
+
+      font-weight: 900;
+
+      color: white;
+
+      white-space: nowrap;
+
+    }
+
+
+    .provider-content > p {
+
+      color: var(--muted);
+
+      line-height: 1.65;
+
+      font-size: 0.88rem;
+
+      margin-bottom: 18px;
+
+    }
+
+
+    .provider-features {
+
+      list-style: none;
+
+      display: grid;
+
+      gap: 10px;
+
+      margin-bottom: 20px;
+
+    }
+
+
+    .provider-features li {
+
+      color: #d8d5df;
+
+      font-size: 0.84rem;
+
+      display: flex;
+
+      gap: 9px;
+
+      align-items: center;
+
+    }
+
+
+    .provider-features li::before {
+
+      content: "✓";
+
+      width: 19px;
+      height: 19px;
+
+      border-radius: 50%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background:
+        rgba(168, 85, 247, 0.2);
+
+      color: #d4b4ff;
+
+      font-size: 0.7rem;
+
+      font-weight: 900;
+
+      flex-shrink: 0;
+
+    }
+
+
+    .provider-button {
+
+      width: 100%;
+
+      padding: 14px;
+
+      border-radius: 13px;
+
+      background:
+        rgba(255, 255, 255, 0.06);
+
+      border:
+        1px solid rgba(255, 255, 255, 0.09);
+
+      font-weight: 800;
+
+      text-align: center;
+
+      transition: 0.25s;
+
+    }
+
+
+    .provider-button:hover {
+
+      background: var(--gradient);
+
+      border-color: transparent;
+
+    }
+
+
+
+    /* =========================================================
+       PACK VIP
+    ========================================================= */
+
+    .vip-section {
+      padding-top: 30px;
+    }
+
+
+    .vip-box {
+
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: 30px;
+
+      padding: 28px 20px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(139, 92, 246, 0.24),
+          rgba(168, 85, 247, 0.13),
+          rgba(255, 255, 255, 0.035)
+        );
+
+      border:
+        1px solid
+        rgba(192, 132, 252, 0.4);
+
+      box-shadow:
+        0 30px 100px
+        rgba(112, 54, 220, 0.2);
+
+    }
+
+
+    .vip-box::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 250px;
+      height: 250px;
+
+      border-radius: 50%;
+
+      background: #a855f7;
+
+      filter: blur(120px);
+
+      opacity: 0.25;
+
+      top: -150px;
+      right: -100px;
+
+    }
+
+
+    .vip-content {
+
+      position: relative;
+
+      z-index: 2;
+
+    }
+
+
+    .vip-label {
+
+      display: inline-block;
+
+      padding: 8px 12px;
+
+      border-radius: 999px;
+
+      background: white;
+
+      color: #111;
+
+      font-size: 0.7rem;
+
+      font-weight: 950;
+
+      letter-spacing: 1px;
+
+      margin-bottom: 18px;
+
+    }
+
+
+    .vip-box h2 {
+
+      font-size: 2.2rem;
+
+      line-height: 1;
+
+      letter-spacing: -1.5px;
+
+      margin-bottom: 15px;
+
+    }
+
+
+    .vip-box > .vip-content > p {
+
+      color: #d0c9da;
+
+      line-height: 1.7;
+
+      margin-bottom: 25px;
+
+    }
+
+
+    .vip-list {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, 1fr);
+
+      gap: 10px;
+
+      margin-bottom: 25px;
+
+    }
+
+
+    .vip-item {
+
+      padding: 13px 10px;
+
+      border-radius: 12px;
+
+      background:
+        rgba(255, 255, 255, 0.07);
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+      font-size: 0.78rem;
+
+      font-weight: 700;
+
+      text-align: center;
+
+    }
+
+
+    .vip-price-box {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      padding: 18px;
+
+      border-radius: 18px;
+
+      background:
+        rgba(0, 0, 0, 0.25);
+
+      margin-bottom: 15px;
+
+    }
+
+
+    .vip-price-box small {
+
+      display: block;
+
+      color: var(--muted);
+
+      margin-bottom: 3px;
+
+    }
+
+
+    .vip-price-box strong {
+
+      font-size: 1.8rem;
+
+    }
+
+
+
+    /* =========================================================
+       COMO FUNCIONA
+    ========================================================= */
+
+    .steps-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr;
+
+      gap: 14px;
+
+    }
+
+
+    .step {
+
+      padding: 22px;
+
+      border-radius: 20px;
+
+      background:
+        rgba(255, 255, 255, 0.035);
+
+      border:
+        1px solid var(--border);
+
+    }
+
+
+    .step-number {
+
+      width: 38px;
+      height: 38px;
+
+      border-radius: 12px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background: var(--gradient);
+
+      font-weight: 900;
+
+      margin-bottom: 18px;
+
+    }
+
+
+    .step h3 {
+
+      margin-bottom: 8px;
+
+      font-size: 1.1rem;
+
+    }
+
+
+    .step p {
+
+      color: var(--muted);
+
+      line-height: 1.6;
+
+      font-size: 0.86rem;
+
+    }
+
+
+
+    /* =========================================================
+       OPINIONES
+    ========================================================= */
+
+    .reviews-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr;
+
+      gap: 15px;
+
+    }
+
+
+    .review {
+
+      padding: 20px;
+
+      border-radius: 20px;
+
+      background:
+        rgba(255, 255, 255, 0.035);
+
+      border:
+        1px solid var(--border);
+
+    }
+
+
+    .review-stars {
+
+      color: #ffd86b;
+
+      letter-spacing: 2px;
+
+      font-size: 0.9rem;
+
+      margin-bottom: 14px;
+
+    }
+
+
+    .review-text {
+
+      color: #dedee3;
+
+      line-height: 1.65;
+
+      font-size: 0.88rem;
+
+      margin-bottom: 20px;
+
+    }
+
+
+    .review-user {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 11px;
+
+    }
+
+
+    .review-user img {
+
+      width: 42px;
+      height: 42px;
+
+      object-fit: cover;
+
+      border-radius: 50%;
+
+    }
+
+
+    .review-user strong {
+
+      display: block;
+
+      font-size: 0.86rem;
+
+    }
+
+
+    .review-user span {
+
+      font-size: 0.72rem;
+
+      color: var(--muted);
+
+    }
+
+
+
+    /* =========================================================
+       POR QUE ELEGIRNOS
+    ========================================================= */
+
+    .why-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr;
+
+      gap: 15px;
+
+    }
+
+
+    .why-card {
+
+      padding: 22px;
+
+      border-radius: 20px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+
+      border:
+        1px solid var(--border);
+
+    }
+
+
+    .why-icon {
+
+      width: 46px;
+      height: 46px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      border-radius: 14px;
+
+      background:
+        rgba(168, 85, 247, 0.18);
+
+      font-size: 1.3rem;
+
+      margin-bottom: 16px;
+
+    }
+
+
+    .why-card h3 {
+
+      margin-bottom: 8px;
+
+    }
+
+
+    .why-card p {
+
+      color: var(--muted);
+
+      line-height: 1.6;
+
+      font-size: 0.86rem;
+
+    }
+
+
+
+    /* =========================================================
+       FAQ
+    ========================================================= */
+
+    .faq-list {
+
+      display: grid;
+
+      gap: 11px;
+
+      max-width: 850px;
+
+      margin: auto;
+
+    }
+
+
+    .faq-item {
+
+      border-radius: 17px;
+
+      overflow: hidden;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(255, 255, 255, 0.03);
+
+    }
+
+
+    .faq-question {
+
+      width: 100%;
+
+      border: none;
+
+      background: transparent;
+
+      color: white;
+
+      padding: 19px 18px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      text-align: left;
+
+      font-size: 0.9rem;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+    }
+
+
+    .faq-icon {
+
+      font-size: 1.4rem;
+
+      color: #c084fc;
+
+      transition: 0.3s;
+
+    }
+
+
+    .faq-answer {
+
+      max-height: 0;
+
+      overflow: hidden;
+
+      transition: 0.35s ease;
+
+      color: var(--muted);
+
+      line-height: 1.7;
+
+      font-size: 0.86rem;
+
+    }
+
+
+    .faq-answer p {
+
+      padding:
+        0 18px
+        20px;
+
+    }
+
+
+    .faq-item.active .faq-answer {
+
+      max-height: 300px;
+
+    }
+
+
+    .faq-item.active .faq-icon {
+
+      transform: rotate(45deg);
+
+    }
+
+
+
+    /* =========================================================
+       CONTACTO
+    ========================================================= */
+
+    .contact-box {
+
+      padding: 30px 20px;
+
+      border-radius: 28px;
+
+      text-align: center;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.2),
+          rgba(168, 85, 247, 0.13)
+        );
+
+      border:
+        1px solid
+        rgba(192, 132, 252, 0.32);
+
+    }
+
+
+    .contact-box h2 {
+
+      font-size: 2rem;
+
+      margin-bottom: 12px;
+
+    }
+
+
+    .contact-box p {
+
+      color: var(--muted);
+
+      line-height: 1.7;
+
+      margin-bottom: 23px;
+
+    }
+
+
+
+    /* =========================================================
+       BOTON FLOTANTE
+    ========================================================= */
+
+    .floating-contact {
+
+      position: fixed;
+
+      bottom: 18px;
+      right: 18px;
+
+      z-index: 999;
+
+      width: 58px;
+      height: 58px;
+
+      border-radius: 50%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background: var(--gradient);
+
+      box-shadow:
+        0 12px 35px
+        rgba(139, 92, 246, 0.55);
+
+      font-size: 1.5rem;
+
+      animation: pulse 2.2s infinite;
+
+    }
+
+
+    @keyframes pulse {
+
+      0% {
+
+        box-shadow:
+          0 0 0 0
+          rgba(168, 85, 247, 0.55);
+
+      }
+
+      70% {
+
+        box-shadow:
+          0 0 0 15px
+          rgba(168, 85, 247, 0);
+
+      }
+
+      100% {
+
+        box-shadow:
+          0 0 0 0
+          rgba(168, 85, 247, 0);
+
+      }
+
+    }
+
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+
+      padding: 45px 18px 90px;
+
+      border-top:
+        1px solid
+        rgba(255, 255, 255, 0.06);
+
+      text-align: center;
+
+    }
+
+
+    .footer-logo {
+
+      font-size: 1.3rem;
+
+      font-weight: 950;
+
+      margin-bottom: 12px;
+
+    }
+
+
+    .footer-logo span {
+
+      color: #b980ff;
+
+    }
+
+
+    footer p {
+
+      color: var(--muted);
+
+      font-size: 0.78rem;
+
+      line-height: 1.6;
+
+    }
+
+
+
+    /* =========================================================
+       TABLET Y ORDENADOR
+    ========================================================= */
+
+    @media (min-width: 700px) {
+
+      section {
+        padding: 110px 25px;
+      }
+
+
+      .hero-buttons {
+
+        flex-direction: row;
+
+        max-width: 520px;
+
+      }
+
+
+      .hero-buttons a {
+        flex: 1;
+      }
+
+
+      .providers-grid {
+
+        grid-template-columns:
+          repeat(2, 1fr);
+
+      }
+
+
+      .reviews-grid {
+
+        grid-template-columns:
+          repeat(2, 1fr);
+
+      }
+
+
+      .steps-grid {
+
+        grid-template-columns:
+          repeat(3, 1fr);
+
+      }
+
+
+      .why-grid {
+
+        grid-template-columns:
+          repeat(3, 1fr);
+
+      }
+
+
+      .vip-list {
+
+        grid-template-columns:
+          repeat(3, 1fr);
+
+      }
+
+    }
+
+
+
+    @media (min-width: 1050px) {
+
+      .providers-grid {
+
+        grid-template-columns:
+          repeat(3, 1fr);
+
+      }
+
+
+      .reviews-grid {
+
+        grid-template-columns:
+          repeat(3, 1fr);
+
+      }
+
+
+      .hero-stats {
+
+        max-width: 600px;
+
+        margin-left: auto;
+        margin-right: auto;
+
+      }
+
+
+      .vip-box {
+        padding: 50px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="nav-inner">
+
+      <a href="#" class="logo">
+        PROVEEDORES <span>VIP</span>
+      </a>
+
+      <a
+        href="https://www.tiktok.com/@proveedores_vip_"
+        target="_blank"
+        class="nav-button"
+      >
+        Contactar
+      </a>
+
+    </div>
+
+  </nav>
+
+
+
+  <!-- BOTON FLOTANTE -->
+
+  <a
+    href="https://www.tiktok.com/@proveedores_vip_"
+    target="_blank"
+    class="floating-contact"
+    aria-label="Contactar por TikTok"
+  >
+    🎵
+  </a>
+
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="badge">
+
+          <span class="badge-dot"></span>
+
+          ACCESO A PROVEEDORES PARA REVENTA
+
+        </div>
+
+
+        <h1>
+
+          Encuentra tus
+
+          <span class="gradient-text">
+            proveedores.
+          </span>
+
+          Empieza a vender.
+
+        </h1>
+
+
+        <p>
+
+          Accede a una selección de proveedores de diferentes
+          categorías para ayudarte a empezar o ampliar tu negocio
+          de reventa.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+          <a
+            href="#proveedores"
+            class="button-primary"
+          >
+
+            Ver proveedores ↓
+
+          </a>
+
+
+          <a
+            href="https://www.tiktok.com/@proveedores_vip_"
+            target="_blank"
+            class="button-secondary"
+          >
+
+            🎵 Contacto directo
+
+          </a>
+
+        </div>
+
+
+        <div class="hero-stats">
+
+          <div class="stat">
+
+            <strong>9+</strong>
+
+            <span>Categorías</span>
+
+          </div>
+
+
+          <div class="stat">
+
+            <strong>VIP</strong>
+
+            <span>Acceso privado</span>
+
+          </div>
+
+
+          <div class="stat">
+
+            <strong>1</strong>
+
+            <span>Pack completo</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- PROVEEDORES -->
+
+  <section id="proveedores">
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <span class="section-tag">
+          CATÁLOGO
+        </span>
+
+        <h2>
+
+          Nuestros
+
+          <span class="gradient-text">
+            proveedores
+          </span>
+
+        </h2>
+
+        <p>
+
+         Consulta y Elige el provedor que prefieras para empezar en la reventa, contactanos a traves de los botones y chatea con nosotros para empezar
+
+        </p>
+
+      </div>
+
+
+      <div class="providers-grid">
+
+
+        <!-- ELECTRONICA -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/1200x/9e/e6/df/9ee6dfd3520e1f57658c19dd442192cb.jpg"
+              alt="Proveedor de electrónica"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Tecnología
+                </div>
+
+                <h3>
+                  Electrónica
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Acceso a un proveedor especializado en productos
+              electrónicos y tecnología para reventa.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Información de contacto</li>
+              <li>Productos tecnológicos</li>
+              <li>Ideal para reventa</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- PERFUMES -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/736x/8c/5d/ef/8c5defd5349e9a466db6d775a5182242.jpg"
+              alt="Proveedor de perfumes"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Belleza
+                </div>
+
+                <h3>
+                  Perfumes
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Proveedor enfocado en perfumes y productos relacionados
+              con el sector de la perfumería.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Amplia variedad</li>
+              <li>Información del proveedor</li>
+              <li>Opciones para reventa</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- LEGO -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/736x/88/93/eb/8893eb3b4c2c82a5d4e63a097c64b178.jpg"
+              alt="Proveedor de LEGO"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Coleccionables
+                </div>
+
+                <h3>
+                  LEGO
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Acceso a un proveedor especializado en productos
+              de construcción y coleccionismo LEGO.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Información de contacto</li>
+              <li>Productos variados</li>
+              <li>Ideal para coleccionistas</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- ROPA -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/736x/03/97/48/03974885da343ad97d3a6e44a3292f21.jpg"
+              alt="Proveedor de ropa"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Moda
+                </div>
+
+                <h3>
+                  Ropa
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Encuentra un proveedor orientado a prendas
+              y artículos de moda.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Diferentes estilos</li>
+              <li>Información del proveedor</li>
+              <li>Ideal para crear catálogo</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- ZAPATILLAS -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/1200x/49/7c/8c/497c8c282ee50d21e3c08f1454496855.jpg"
+              alt="Proveedor de zapatillas"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Sneakers
+                </div>
+
+                <h3>
+                  Zapatillas
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Acceso a información de un proveedor especializado
+              en zapatillas y productos relacionados.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Diferentes modelos</li>
+              <li>Contacto del proveedor</li>
+              <li>Información para reventa</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- RELOJES -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/736x/72/80/1f/72801fc585876f28981a09137564a783.jpg"
+              alt="Proveedor de relojes"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Accesorios
+                </div>
+
+                <h3>
+                  Relojes
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Proveedor especializado en relojes y accesorios
+              para personas interesadas en la reventa.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Diferentes estilos</li>
+              <li>Datos del proveedor</li>
+              <li>Productos para catálogo</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- CAMISETAS DE FUTBOL -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/1200x/45/2a/bf/452abffa542b148855c33324c060b191.jpg"
+              alt="Proveedor de camisetas de fútbol"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Deporte
+                </div>
+
+                <h3>
+                  Camisetas de fútbol
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Accede a un proveedor centrado en camisetas
+              de futbol de increibe Calidad para tu Reventa.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Productos deportivos</li>
+              <li>Información de contacto</li>
+              <li>Opciones para reventa</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- ACCESORIOS -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/1200x/6d/98/62/6d98629992f4874dbbd1c4606bf9ba5d.jpg"
+              alt="Proveedor de accesorios"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Complementos
+                </div>
+
+                <h3>
+                  Accesorios
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+              Proveedor orientado a accesorios y complementos
+              para ampliar tu catálogo.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Productos variados</li>
+              <li>Información del contacto</li>
+              <li>Diferentes opciones</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar información
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- VAPERS -->
+
+        <article class="provider-card">
+
+          <div class="provider-image">
+
+            <img
+              src="https://i.pinimg.com/736x/6f/51/4b/6f514b7bd8a5098c8ada25163ef7d684.jpg"
+              alt="Información sobre proveedor"
+            >
+
+          </div>
+
+
+          <div class="provider-content">
+
+            <div class="provider-top">
+
+              <div>
+
+                <div class="provider-category">
+                  Categoría adicional
+                </div>
+
+                <h3>
+                  Vapers
+                </h3>
+
+              </div>
+
+
+              <div class="provider-price">
+                7,95€
+              </div>
+
+            </div>
+
+
+            <p>
+             Provedor centrado en la reventa de Vapers, muy buena opcion muy pedida para la reventa de ellos.
+            </p>
+
+
+            <ul class="provider-features">
+
+              <li>Diferentes Modelos y Sabores</li>
+              <li>Información del proveedor</li>
+              <li>Consulta disponibilidad</li>
+
+            </ul>
+
+
+            <a
+              href="https://www.tiktok.com/@proveedores_vip_"
+              target="_blank"
+              class="provider-button"
+            >
+              Solicitar Información
+            </a>
+
+          </div>
+
+        </article>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- PACK VIP -->
+
+  <section class="vip-section">
+
+    <div class="container">
+
+      <div class="vip-box">
+
+        <div class="vip-content">
+
+          <span class="vip-label">
+            ★ MEJOR OPCIÓN
+          </span>
+
+
+          <h2>
+
+            PACK
+
+            <span class="gradient-text">
+              VIP
+            </span>
+
+          </h2>
+
+
+          <p>
+            Consigue acceso a este pack que incluye TODOS los PROVEEDORES que tenemos
+          </p>
+
+
+          <div class="vip-list">
+
+            <div class="vip-item">📱 Electrónica</div>
+            <div class="vip-item">🌸 Perfumes</div>
+            <div class="vip-item">🧱 LEGO</div>
+            <div class="vip-item">👕 Ropa</div>
+            <div class="vip-item">👟 Zapatillas</div>
+            <div class="vip-item">⌚ Relojes</div>
+            <div class="vip-item">⚽ Fútbol</div>
+            <div class="vip-item">👜 Accesorios</div>
+            <div class="vip-item">➕ Vapers</div>
+
+          </div>
+
+
+          <div class="vip-price-box">
+
+            <div>
+
+              <small>
+                Acceso al Pack VIP
+              </small>
+
+              <strong>
+                14,95€
+              </strong>
+
+            </div>
+
+            <span>
+              🔥
+            </span>
+
+          </div>
+
+
+          <a
+            href="https://www.tiktok.com/@proveedores_vip_"
+            target="_blank"
+            class="button-primary"
+          >
+            Quiero el Pack VIP 🎵
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- COMO FUNCIONA -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <span class="section-tag">
+          MUY FÁCIL
+        </span>
+
+        <h2>
+
+          ¿Cómo
+
+          <span class="gradient-text">
+            funciona?
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <div class="steps-grid">
+
+
+        <div class="step">
+
+          <div class="step-number">
+            1
+          </div>
+
+          <h3>
+            Elige
+          </h3>
+
+          <p>
+            Escoge la categoría que más te interese
+            o consigue el Pack VIP completo.
+          </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+          <div class="step-number">
+            2
+          </div>
+
+          <h3>
+            Contacta
+          </h3>
+
+          <p>
+            Pulsa cualquiera de los botones de contacto
+            y habla directamente a través del perfil.
+          </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+          <div class="step-number">
+            3
+          </div>
+
+          <h3>
+            Empieza
+          </h3>
+
+          <p>
+            Recibe la información correspondiente y empieza
+            a preparar tu negocio de reventa.
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- OPINIONES -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <span class="section-tag">
+          EXPERIENCIAS REALES DE GENTE QUE YA HAN PROBADO
+        </span>
+
+        <h2>
+
+          Lo que dicen
+
+          <span class="gradient-text">
+            nuestros clientes
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <div class="reviews-grid">
+
+
+        <article class="review">
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <p class="review-text">
+            El servicio es muy bueno la verdad, te explican todo muy bien y son fiables, perfectos si quieres empezar en la reventa.
+          </p>
+
+          <div class="review-user">
+
+            <img
+              src="https://i.pinimg.com/736x/1e/29/1d/1e291dfe4b1b96a3d0b2e7702158f340.jpg"
+              alt="Carlos"
+            >
+
+            <div>
+
+              <strong>
+                Carlos M.
+              </strong>
+
+              <span>
+                Cliente Verificado
+              </span>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <article class="review">
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <p class="review-text">
+            Todo bastante bien la verdad, compré el pack Vip y me va super bien, bastante rentable por todo lo que incluye.
+          </p>
+
+          <div class="review-user">
+
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5ROpcV7digghp1kE3Yzb8RvBdt1MZhfYfUZpr31rVOA&s"
+              alt="Manuel"
+            >
+
+            <div>
+
+              <strong>
+                Manuel.
+              </strong>
+
+              <span>
+                Cliente Verificado
+              </span>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <article class="review">
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <p class="review-text">
+            Buenos precios y buenos productos, perfecto para hacer dinero facil, 10 de 10.
+          </p>
+
+          <div class="review-user">
+
+            <img
+              src="https://i.pinimg.com/736x/31/84/6d/31846da14d3c13a8890b1d8605f65202.jpg"
+              alt="David"
+            >
+
+            <div>
+
+              <strong>
+                David R.
+              </strong>
+
+              <span>
+                Cliente Verificado
+              </span>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- POR QUE ELEGIRNOS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <span class="section-tag">
+          PROVEEDORES VIP
+        </span>
+
+        <h2>
+
+          ¿Por qué
+
+          <span class="gradient-text">
+            elegirnos?
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <div class="why-grid">
+
+
+        <div class="why-card">
+
+          <div class="why-icon">
+            🔎
+          </div>
+
+          <h3>
+            Ahorra tiempo
+          </h3>
+
+          <p>
+            Evita pasar horas buscando malos proveedores o estafadores.
+          </p>
+
+        </div>
+
+
+
+        <div class="why-card">
+
+          <div class="why-icon">
+            📂
+          </div>
+
+          <h3>
+            Diferentes categorías
+          </h3>
+
+          <p>
+            Más de 8 categorias para que eligas la que quieras, también tenemos una opcion VIP con todas las categorias.
+          </p>
+
+        </div>
+
+
+
+        <div class="why-card">
+
+          <div class="why-icon">
+            💬
+          </div>
+
+          <h3>
+            Contacto directo
+          </h3>
+
+          <p>
+            Puedes llegar hacia nosotros a través de los botones de contacto, después te explicamos todo y resolvemos tus dudas.
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- PREGUNTAS FRECUENTES -->
+
+  <section id="preguntas">
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <span class="section-tag">
+          FAQ
+        </span>
+
+        <h2>
+
+          Preguntas
+
+          <span class="gradient-text">
+            frecuentes
+          </span>
+
+        </h2>
+
+        <p>
+          Pulsa sobre una pregunta para ver la respuesta.
+        </p>
+
+      </div>
+
+
+      <div class="faq-list">
+
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            ¿Somos fiables?
+
+            <span class="faq-icon">
+              +
+            </span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            <p>
+              Si, lo somos, nuestros objetivo es vender nuestros proveedores para que te adentres y empiezes en el mundo de la reventa. Te entregamos el proveedor INSTANTANEAMENTE por chat al comprar tu proveedor.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            ¿Cómo trabajamos?
+
+            <span class="faq-icon">
+              +
+            </span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            <p>
+              Eliges la categoria que prefieras, contactas con nosotros y una vez aclarado y realizado los pagos te entregamos el contacto del proveedor para que empiezes a pedir.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            ¿Los proveedores son todos iguales?
+
+            <span class="faq-icon">
+              +
+            </span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            <p>
+             No, cada proveedor es diferente, ofrecen diferentes cosas depende de la categoria que sea y es un contacto diferente.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            ¿Puedo comprar solo una categoría?
+
+            <span class="faq-icon">
+              +
+            </span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            <p>
+              Sí, puedes elegir solo 1 categoria, 2, 3... el pack VIP o las que quieras.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            ¿Cómo puedo contactar?
+
+            <span class="faq-icon">
+              +
+            </span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            <p>
+              A través de nuestros botones de contacto DIRECTO a nuestro chat, donde hablaremos personalmente contigo para ofrecerte lo que desees.
+            </p>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- CONTACTO -->
+
+  <section id="contacto">
+
+    <div class="container">
+
+      <div class="contact-box">
+
+        <span class="section-tag">
+          CONTACTO DIRECTO
+        </span>
+
+        <h2>
+
+          ¿Listo para
+
+          <span class="gradient-text">
+            empezar?
+          </span>
+
+        </h2>
+
+        <p>
+          Pulsa el botón, visita el perfil y contacta
+          directamente para obtener más información.
+        </p>
+
+        <a
+          href="https://www.tiktok.com/@proveedores_vip_"
+          target="_blank"
+          class="button-primary"
+        >
+          🎵 Contactar por TikTok
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-logo">
+
+      PROVEEDORES
+
+      <span>
+        VIP
+      </span>
+
+    </div>
+
+    <p>
+      © 2026 Proveedores VIP. Todos los derechos reservados.
+    </p>
+
+  </footer>
+
+
+
+  <!-- JAVASCRIPT FAQ -->
+
+  <script>
+
+    const faqItems =
+      document.querySelectorAll(".faq-item");
+
+
+    faqItems.forEach((item) => {
+
+      const question =
+        item.querySelector(".faq-question");
+
+
+      question.addEventListener("click", () => {
+
+        const isActive =
+          item.classList.contains("active");
+
+
+        faqItems.forEach((faq) => {
+
+          faq.classList.remove("active");
+
+        });
+
+
+        if (!isActive) {
+
+          item.classList.add("active");
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+
+</body>
+</html>
